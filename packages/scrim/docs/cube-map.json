@@ -1,0 +1,505 @@
+{
+ "v": 1,
+ "about": "scrim mechanisms mapped onto the pharos cube (27 cells = 9 operators x Ground/Figure/Pattern). Cells are read from the pharos library's own cells.json by test/cube.mjs; this file is a proposal for the owner to correct.",
+ "penelope": {
+  "belief_proposed": "DEF·Figure",
+  "belief_test": "EVA·Figure",
+  "belief_state": "REC·Figure"
+ },
+ "cells": {
+  "NUL·Ground": {
+   "why": "Clearing the void: say that there is nothing, and send nothing.",
+   "mechanisms": [
+    {
+     "name": "fail closed: a request that cannot be sealed is refused (502), nothing is forwarded",
+     "where": "src/proxy.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "a pharos door that is off writes nothing and says why",
+     "where": "src/pharos.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "a language the reader does not hold is a named gap, never read as another language",
+     "where": "eval/panini-predict.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "a pharos log opens with a frame entry (the library writes it); scrim only opens logs that exist or are created by the library",
+     "where": "src/pharos.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": [
+    "frame"
+   ]
+  },
+  "NUL·Figure": {
+   "why": "Dissecting an entity out: cut the thing out so it is not there.",
+   "mechanisms": [
+    {
+     "name": "images and documents withheld; unreadable blobs withheld (opaque); lines withheld",
+     "where": "src/seal.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "sealing itself: the real value is removed from what leaves",
+     "where": "src/sanitize.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": [
+    "retract"
+   ],
+   "gap": "scrim writes no pharos `retract` entries yet: a changed verdict is a new `scrim.decision`, never an erase"
+  },
+  "NUL·Pattern": {
+   "why": "Unraveling a kind: take back what was held, on the record.",
+   "mechanisms": [
+    {
+     "name": "Penelope's `refused` state: a verdict that survives removal of any one source says not personal",
+     "where": "src/decide.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "`scrim safe revoke`, allow-list removal",
+     "where": "src/safe.mjs",
+     "status": "partial"
+    }
+   ],
+   "kinds": []
+  },
+  "SIG·Ground": {
+   "why": "Tending the ground signal: a standing signal to everyone in the environment.",
+   "mechanisms": [
+    {
+     "name": "the system-prompt note: aliasing is ACTIVE, how to use an alias",
+     "where": "src/seal.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "the safe-word challenge context handed to the model",
+     "where": "src/safe.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "SIG·Figure": {
+   "why": "Binding a signal to one entity: the alias that stands for a value.",
+   "mechanisms": [
+    {
+     "name": "alias `§NAME_3§` bound to a value in the vault",
+     "where": "src/vault.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "a sealed request recorded as a seal",
+     "where": "src/proxy.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": [
+    "scrim.seal"
+   ]
+  },
+  "SIG·Pattern": {
+   "why": "Tracing a kind: what class a thing signals as.",
+   "mechanisms": [
+    {
+     "name": "alias classes (NAME, EMAIL, NUM, ADDRESS...) and their counts",
+     "where": "src/seal.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "masked shapes in the hook log",
+     "where": "src/hook.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "INS·Ground": {
+   "why": "Cultivating the ground that beings can appear in.",
+   "mechanisms": [
+    {
+     "name": "the vault, the name lists, the owner's own identifiers learned from the machine",
+     "where": "src/config.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "the allow list seeded from disk",
+     "where": "src/allow.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "INS·Figure": {
+   "why": "Making an entity: a being is born at its first mention.",
+   "mechanisms": [
+    {
+     "name": "a new alias is allocated at the first sighting of a value",
+     "where": "src/vault.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "a name's alias recorded as a being (alias id only)",
+     "where": "src/proxy.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": [
+    "scrim.being"
+   ]
+  },
+  "INS·Pattern": {
+   "why": "Composing a kind from its instances.",
+   "mechanisms": [
+    {
+     "name": "learned names: every name sealed is remembered whole and by its distinctive parts",
+     "where": "src/vault.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "the script-level name lexicon learned by contrast",
+     "where": "eval/intl.py",
+     "status": "partial"
+    },
+    {
+     "name": "face referents (FACE_n)",
+     "where": "src/vault.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": [],
+   "gap": "the contrast lexicon exists as measured code in eval/; it is not exported to the gateway yet"
+  },
+  "SEG·Ground": {
+   "why": "Clearing a field into parts.",
+   "mechanisms": [
+    {
+     "name": "tokenising, OCR lines, text blocks, SSE events",
+     "where": "src/lint-frame.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "fold view: invisible characters removed, look-alikes folded",
+     "where": "src/sanitize.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "SEG·Figure": {
+   "why": "Dissecting one link: where a value begins and ends in a text.",
+   "mechanisms": [
+    {
+     "name": "a reading is a span (start, end, class) with the source that read it",
+     "where": "src/level.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "a read of a text recorded by hash and offsets",
+     "where": "src/pharos.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": [
+    "scrim.read"
+   ]
+  },
+  "SEG·Pattern": {
+   "why": "Unraveling a network of layers.",
+   "mechanisms": [
+    {
+     "name": "decode layers: base64, hex, binary, percent, escapes, gzip, nested",
+     "where": "src/decode.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "rot13 and reversal mapped back to exact positions",
+     "where": "src/decode.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "CON·Ground": {
+   "why": "Tending a field of connections between processes and sessions.",
+   "mechanisms": [
+    {
+     "name": "the shared vault file: reload on change, lock, atomic write",
+     "where": "src/vault.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "the pinned pharos pointer",
+     "where": "src/pharos.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "fold sessions: what the model already holds",
+     "where": "src/fold.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "CON·Figure": {
+   "why": "Binding one link both ways.",
+   "mechanisms": [
+    {
+     "name": "seal: value -> alias; unseal: alias -> value, split-safe in streams",
+     "where": "src/seal.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "`of`: a new read names the entries it resumed from",
+     "where": "src/pharos.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "CON·Pattern": {
+   "why": "Tracing a network across time and text.",
+   "mechanisms": [
+    {
+     "name": "a learned name matched in every later text, at any size",
+     "where": "src/names.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "resume: fold backwards along the log to the last read of the same text",
+     "where": "src/pharos.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "SYN·Ground": {
+   "why": "Cultivating a field of candidates to build from.",
+   "mechanisms": [
+    {
+     "name": "all detectors' readings gathered per text",
+     "where": "src/sanitize.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "script pooling: every language of a script contributes to one lexicon",
+     "where": "eval/intl.py",
+     "status": "partial"
+    }
+   ],
+   "kinds": []
+  },
+  "SYN·Figure": {
+   "why": "Making one link from several: the span that is actually sealed.",
+   "mechanisms": [
+    {
+     "name": "overlapping readings from different sources corroborate and are unioned",
+     "where": "src/decide.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "the merged span",
+     "where": "src/sanitize.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "SYN·Pattern": {
+   "why": "Composing a network of detectors.",
+   "mechanisms": [
+    {
+     "name": "combinations of detectors scored (union, agreement)",
+     "where": "eval/combos.py",
+     "status": "partial"
+    },
+    {
+     "name": "the layered pipeline: rules, decode, names, model",
+     "where": "src/sanitize.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": [],
+   "gap": "the best measured combination (union, recall 60%) is not the production composition"
+  },
+  "DEF·Ground": {
+   "why": "Clearing the atmosphere: what the whole thing is for, and for whom.",
+   "mechanisms": [
+    {
+     "name": "the level (how conservative), over-alias preference",
+     "where": "src/level.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "the owner's STANDING: whose denials stand (hand-set, a typed gap)",
+     "where": "src/decide.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "the declared kinds and their cells",
+     "where": "src/pharos.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "DEF·Figure": {
+   "why": "Dissecting through a lens: what a string IS. Penelope: a claim is PROPOSED here.",
+   "mechanisms": [
+    {
+     "name": "classify: an address needs a number and a street word; a technical number is not an identifier; a placeholder is not a person",
+     "where": "src/classify.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "each detector's assertion 'this span is personal' (a proposed belief) and each denial",
+     "where": "src/decide.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "the four-plus scrim kinds are declared as `kind` entries before their first mark",
+     "where": "src/pharos.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": [
+    "kind"
+   ]
+  },
+  "DEF·Pattern": {
+   "why": "Unraveling a paradigm: the definitions the rest rests on.",
+   "mechanisms": [
+    {
+     "name": "thresholds tuned on validation then frozen (ratio, min_per, surname floor)",
+     "where": "eval/intl.py",
+     "status": "partial"
+    },
+    {
+     "name": "Penelope's definition of held (survives removing any one source)",
+     "where": "src/decide.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "scrim's holon declaration (ground, figure, pattern, out) on the pharos and in holon.json",
+     "where": "holon.json",
+     "status": "realized"
+    }
+   ],
+   "kinds": [
+    "holon"
+   ],
+   "gap": "every hand-set list and threshold is a typed gap (nexus rule 13), named where it sits"
+  },
+  "EVA·Ground": {
+   "why": "Tending the atmosphere: watching that it is healthy.",
+   "mechanisms": [
+    {
+     "name": "proxy.log counts, degraded flags, hook.log shapes, safe.log",
+     "where": "src/proxy.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "the audit page: what the frontier saw, chain verified",
+     "where": "src/serve.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "EVA·Figure": {
+   "why": "Binding through a lens: Penelope TESTS the claim.",
+   "mechanisms": [
+    {
+     "name": "the test: the verdict must survive removing any one source",
+     "where": "src/decide.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "the second-opinion kind check on a nominated name",
+     "where": "src/ner.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "falsification tests that try to break each case",
+     "where": "test/proxy-falsify.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "EVA·Pattern": {
+   "why": "Tracing a paradigm: scoring the whole way of deciding against held-out data.",
+   "mechanisms": [
+    {
+     "name": "the held-out scoreboard recorded as measures",
+     "where": "eval/record-measure.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "the misfire, real-prompt and labelled-corpus tests",
+     "where": "test/misfire.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": [
+    "scrim.measure"
+   ]
+  },
+  "REC·Ground": {
+   "why": "Cultivating the atmosphere recursively: use what was learned before.",
+   "mechanisms": [
+    {
+     "name": "resume, don't reread: recall the latest read of the same text from the log",
+     "where": "src/pharos.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "seal cache by block hash",
+     "where": "src/seal.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  },
+  "REC·Figure": {
+   "why": "Making a lens recursively: Penelope's state LANDS.",
+   "mechanisms": [
+    {
+     "name": "the decision per span lands as a state with the sources behind it",
+     "where": "src/decide.mjs",
+     "status": "realized"
+    },
+    {
+     "name": "recorded per request on the pharos",
+     "where": "src/proxy.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": [
+    "scrim.decision"
+   ]
+  },
+  "REC·Pattern": {
+   "why": "Composing the paradigm recursively: the loop that improves the way of deciding.",
+   "mechanisms": [
+    {
+     "name": "falsify -> fix -> a new test that keeps the fix (the ratchet)",
+     "where": "test/",
+     "status": "realized"
+    },
+    {
+     "name": "a new reader version supersedes the old entry without erasing it",
+     "where": "src/pharos.mjs",
+     "status": "realized"
+    }
+   ],
+   "kinds": []
+  }
+ }
+}
