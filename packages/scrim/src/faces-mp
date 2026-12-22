@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "${SCRIM_PY:?scrim: SCRIM_PY must be a python with mediapipe}" "$(dirname "$0")/faces_mp.py" "$@"

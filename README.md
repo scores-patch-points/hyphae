@@ -188,3 +188,6 @@ Vite + React + TypeScript, Tailwind + shadcn/ui primitives, `lucide-react`,
 ## License
 
 MIT. See `LICENSE`.
+## scrim
+
+`packages/scrim` is a local privacy gateway for AI coding tools: it seals personal data with stable aliases before a prompt leaves the machine and restores them on the way back. See `packages/scrim/README.md`; run `node packages/scrim/test/run.mjs` for its tests.
