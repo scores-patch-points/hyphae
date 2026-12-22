@@ -1,0 +1,23 @@
+{
+ "v": 1,
+ "kind": "holon",
+ "name": "scrim",
+ "ground": [
+  "scrim.read"
+ ],
+ "figure": [
+  "scrim.being",
+  "scrim.seal"
+ ],
+ "pattern": [
+  "scrim.decision",
+  "scrim.read",
+  "scrim.measure"
+ ],
+ "out": [
+  "scrim.decision"
+ ],
+ "does": "seals personal values with stable aliases between a coding agent and a frontier API, restores them on the way back, and records what it decided (never a value) on the pharos",
+ "doesnt": "hold any value in the log; decide on its own (Penelope's contract decides); read another repo's code or data (pharos and the reader are handed in by pointer or path)",
+ "cube": "docs/cube-map.json"
+}
