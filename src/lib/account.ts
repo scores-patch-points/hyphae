@@ -9,7 +9,7 @@
  */
 import { changeAccountPassword, getClient, loginWithPassword, logout } from "@/lib/matrix";
 import { MATRIX_HOMESERVER } from "@/lib/config";
-import { deriveHyphaePassword, deriveUsername } from "@/lib/secrets";
+import { deriveHyphaePassword, deriveHyphaePasswordLegacy, deriveUsername } from "@/lib/secrets";
 
 const LOCAL_CONFIG_KEY = "gmail-sender:config"; // key name kept so existing sign-ins keep working
 
@@ -69,7 +69,20 @@ export async function signIn(
   } catch (err) {
     if ((err as { errcode?: string })?.errcode !== "M_USER_IN_USE") throw err;
   }
-  await loginWithPassword(MATRIX_HOMESERVER, username, password);
+  try {
+    await loginWithPassword(MATRIX_HOMESERVER, username, password);
+  } catch (err) {
+    // Existing accounts used the old fast SHA-256 derivation. Try it once, then
+    // move the homeserver password to the PBKDF2 one so the next login is direct.
+    const legacy = await deriveHyphaePasswordLegacy(email, sitePassword);
+    if (legacy === password) throw err;
+    await loginWithPassword(MATRIX_HOMESERVER, username, legacy);
+    try {
+      await changeAccountPassword(username, legacy, password);
+    } catch {
+      /* migration can be retried on the next login */
+    }
+  }
 }
 
 export async function signOut(): Promise<void> {
@@ -145,5 +158,11 @@ export async function changeSitePassword(
   const username = await deriveUsername(email);
   const oldMatrixPassword = await deriveHyphaePassword(email, oldPassword);
   const newMatrixPassword = await deriveHyphaePassword(email, newPassword);
-  await changeAccountPassword(username, oldMatrixPassword, newMatrixPassword);
+  try {
+    await changeAccountPassword(username, oldMatrixPassword, newMatrixPassword);
+  } catch (err) {
+    const oldLegacy = await deriveHyphaePasswordLegacy(email, oldPassword);
+    if (oldLegacy === oldMatrixPassword) throw err;
+    await changeAccountPassword(username, oldLegacy, newMatrixPassword);
+  }
 }

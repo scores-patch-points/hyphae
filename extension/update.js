@@ -41,14 +41,14 @@
     return JSON.parse(await f.text());
   }
 
-  var CMD = "rm -rf ~/hyphae-extension && mkdir ~/hyphae-extension && gh release download -R " + KEY.repo + " --pattern " + KEY.asset + " -O /tmp/hy.zip --clobber && unzip -q -o /tmp/hy.zip -d ~/hyphae-extension";
-
-  // This browser has no folder picker (Brave turns it off), so it can't write the update
-  // itself. Say so, give the one command that does, and offer the reload that picks it up.
+  // This browser has no folder picker (Brave turns it off), so it cannot write the
+  // update itself. Do NOT offer an unsigned download/unzip command: that would bypass
+  // the pinned release-key check. The person must update through the extension store
+  // or install a release after verifying its signature with the release key.
   function noPicker() {
     $("reload").style.display = "inline-block";
-    say("This browser has no folder access (Brave disables it: brave://flags/#file-system-access-api, then restart).\n\n" +
-      "Or update by hand — run this in a terminal, then press Reload hyphae:\n\n" + CMD, true);
+    say("This browser has no folder access, so it cannot install the update itself.\n\n" +
+      "Update through the browser's extension store, or download the release zip and its .sig from GitHub and verify the signature with the release key before loading it unpacked. Then press Reload hyphae.", true);
   }
 
   async function chooseFolder() {

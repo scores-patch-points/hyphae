@@ -5,7 +5,16 @@
   "options_page": "update.html",
   "description": "Encrypt text in any field on any site, and read what your circle sealed. Keys stay on your device and travel to your circle over Matrix. The site never sees plaintext and you need no account with it.",
   "permissions": ["storage", "activeTab", "scripting", "alarms"],
-  "host_permissions": ["<all_urls>"],
+  "host_permissions": [
+    "https://mail.hyphae.social/*",
+    "https://mail.google.com/*",
+    "https://drive.google.com/*",
+    "https://docs.google.com/*",
+    "https://sheets.google.com/*",
+    "https://slides.google.com/*",
+    "https://api.github.com/*"
+  ],
+  "optional_host_permissions": ["<all_urls>"],
   "optional_permissions": ["tabs"],
   "action": {
     "default_title": "hyphae",

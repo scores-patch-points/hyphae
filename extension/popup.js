@@ -215,14 +215,14 @@
     }
   });
 
-  // Every-site mode. On by default now (the host permission is required), so the
-  // page layer is registered for every site; the toggle is just an off switch.
+  // Every-site mode. Off until the person turns it on and grants the optional
+  // all-sites host permission; the switch asks for that permission first.
   async function hostOf(tab) {
     try { return new URL(tab.url).hostname.toLowerCase(); } catch (e) { return ""; }
   }
   async function loadAuto() {
     var d = await chrome.storage.local.get(["everySite", "offSites"]);
-    $("everySite").checked = d.everySite !== false;
+    $("everySite").checked = d.everySite === true;
     var tab = await activeTab();
     var host = tab ? await hostOf(tab) : "";
     var off = Array.isArray(d.offSites) && host && d.offSites.indexOf(host) !== -1;
@@ -231,6 +231,14 @@
   }
   $("everySite").addEventListener("change", async function () {
     var want = $("everySite").checked;
+    if (want) {
+      var granted = false;
+      try { granted = await chrome.permissions.contains({ origins: ["<all_urls>"] }); } catch (e) { granted = false; }
+      if (!granted) { try { granted = await chrome.permissions.request({ origins: ["<all_urls>"] }); } catch (e) { granted = false; } }
+      if (!granted) { $("everySite").checked = false; return say("Permission for all sites wasn't granted, so automatic mode stays off.", "err"); }
+    } else {
+      try { await chrome.permissions.remove({ origins: ["<all_urls>"] }); } catch (e) { /* optional */ }
+    }
     await chrome.runtime.sendMessage({ hyphae: "auto-set", on: want });
     say(want ? "On: sealed text opens on any site as it loads." : "Off: hyphae only runs where you invoke it.", "ok");
   });

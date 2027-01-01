@@ -153,8 +153,14 @@ export function getSyncPhase(): SyncPhase {
 
 export function loadSession(): PersistedSession | null {
   try {
-    const raw = localStorage.getItem(SESSION_KEY);
-    if (!raw) return null;
+    let raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) {
+      const old = localStorage.getItem(SESSION_KEY);
+      if (!old) return null;
+      raw = old;
+      sessionStorage.setItem(SESSION_KEY, old);
+      localStorage.removeItem(SESSION_KEY);
+    }
     return JSON.parse(raw) as PersistedSession;
   } catch {
     return null;
@@ -162,11 +168,13 @@ export function loadSession(): PersistedSession | null {
 }
 
 function saveSession(session: PersistedSession) {
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  try { localStorage.removeItem(SESSION_KEY); } catch { /* ignore */ }
 }
 
 function clearSession() {
-  localStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
+  try { localStorage.removeItem(SESSION_KEY); } catch { /* ignore */ }
 }
 
 /**

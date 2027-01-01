@@ -149,8 +149,8 @@ var AUTO_ID = "hyphae-auto";
 
 async function autoState() {
   var d = await chrome.storage.local.get(["everySite", "offSites"]);
-  // On by default: hyphae runs on every site unless the person turns it off.
-  return { on: d.everySite !== false, off: Array.isArray(d.offSites) ? d.offSites : [] };
+  // Off by default: the person must opt in and grant the optional all-sites host permission.
+  return { on: d.everySite === true, off: Array.isArray(d.offSites) ? d.offSites : [] };
 }
 
 async function registerAuto() {
@@ -253,11 +253,17 @@ chrome.storage.onChanged.addListener(function (changes, area) {
 chrome.runtime.onMessage.addListener(function (msg, sender, send) {
   if (!msg) return;
 
-  // The invite flow. Own pages only; nothing returned is a key (the one-time code goes
-  // to hyphae's own panel and is refused by the send guard anywhere in a Gmail field).
+  // The invite flow. Own extension pages and the Google adapters get every op; an
+  // ordinary content script on another site gets only the page-layer ops. Nothing
+  // returned is a key (the one-time code goes to hyphae's own panel and is refused
+  // by the send guard anywhere in a Gmail field).
   if (msg.hyphae === "invite") {
     if (sender.id !== chrome.runtime.id) return;
-    inviteBridge.handle(String(msg.op || ""), msg.args).then(send, function () { send({ ok: false, reason: "error" }); });
+    var op = String(msg.op || ""), fromTab = !!sender.tab, fromUrl = String(sender.url || sender.tab && sender.tab.url || "");
+    var googleAdapter = /^https:\/\/(?:mail|drive)\.google\.com\//.test(fromUrl);
+    var pageOps = ["seal-text", "open", "classify", "who", "directory"];
+    if (fromTab && !googleAdapter && pageOps.indexOf(op) === -1) { send({ ok: false, reason: "refused" }); return; }
+    inviteBridge.handle(op, msg.args).then(send, function () { send({ ok: false, reason: "error" }); });
     return true;
   }
 
@@ -314,7 +320,10 @@ chrome.runtime.onMessage.addListener(function (msg, sender, send) {
       try { host = new URL(sender.tab.url).hostname.toLowerCase(); } catch (e) { /* ignore */ }
       if (!s.on || !host || s.off.indexOf(host) !== -1) return send({ circles: null });
       var st = await circlesByKid();
-      send({ circles: st.circles, active: st.active || null });
+      // Automatic pages only get the active circle, never every key in the store.
+      var ids = Object.keys(st.circles), kid = st.active && st.circles[st.active] ? st.active : (ids[0] || null), one = {};
+      if (kid) one[kid] = st.circles[kid];
+      send({ circles: kid ? one : null, active: kid });
     })();
     return true;
   }
